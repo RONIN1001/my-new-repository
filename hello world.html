@@ -1,0 +1,157 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HELLO WORLD — Cinematic</title>
+  <style>
+   
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+
+    
+    .video-bg{
+      position:fixed;inset:0;overflow:hidden;z-index:-2;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .video-bg video{
+      width:100%;height:100%;object-fit:cover; 
+      transform-origin:center center;
+     
+      animation:kenburns 30s linear infinite alternate;
+      filter:brightness(0.62) contrast(1.03) saturate(1.05);
+    }
+
+    @keyframes kenburns{
+      0%{transform:scale(1) translateY(0)}
+      100%{transform:scale(1.08) translateY(-3%)}
+    }
+
+    
+    .overlay{
+      position:fixed;inset:0;z-index:-1;background:
+        linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0.6) 100%),
+        radial-gradient(60% 40% at 20% 20%, rgba(0,0,0,0.10), transparent 30%);
+      pointer-events:none;
+    }
+
+   
+    .letterbox-top, .letterbox-bottom{
+      position:fixed;left:0;right:0;height:8vh;background:linear-gradient(#000,#000);z-index:2;transform:translateY(-100%);
+      animation:barsIn 1s ease-out forwards 0.4s;
+    }
+    .letterbox-top{top:0}
+    .letterbox-bottom{bottom:0;transform:translateY(100%)}
+    @keyframes barsIn{
+      to{transform:translateY(0)}
+    }
+
+   
+    .hero{
+      position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:4rem;z-index:3;
+      text-align:center;color:#fff;
+    }
+
+    .title{
+      font-size:clamp(2.4rem, 6vw, 6rem);letter-spacing:0.35rem;font-weight:800;text-transform:uppercase;
+      transform:translateY(30px);opacity:0;filter:drop-shadow(0 8px 30px rgba(0,0,0,0.6));
+      animation:textIn 1.2s cubic-bezier(.2,.9,.2,1) forwards 0.9s;
+    }
+
+    @keyframes textIn{
+      to{transform:none;opacity:1}
+    }
+
+    .subtitle{
+      margin-top:0.8rem;font-size:clamp(0.9rem,2.4vw,1.5rem);opacity:0;transform:translateY(16px);
+      animation:subIn 1s ease forwards 1.4s;color:rgba(255,255,255,0.9)
+    }
+    @keyframes subIn{to{transform:none;opacity:1}}
+
+    .controls{
+      position:fixed;left:1rem;bottom:1rem;z-index:4;display:flex;gap:0.5rem;align-items:center;
+    }
+    .btn{
+      background:rgba(0,0,0,0.45);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.06);
+      color:#fff;padding:0.5rem 0.6rem;border-radius:8px;cursor:pointer;font-weight:600;font-size:0.95rem;
+    }
+
+    
+    .hint{position:fixed;right:1rem;bottom:1rem;color:rgba(255,255,255,0.75);font-size:0.85rem;z-index:4}
+
+   
+    @media (prefers-reduced-motion:reduce){
+      .video-bg video, .title, .subtitle, .letterbox-top, .letterbox-bottom{animation:none}
+    }
+
+    
+    @media (max-height:420px){
+      .letterbox-top,.letterbox-bottom{height:6vh}
+      .title{font-size:2.2rem}
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div class="video-bg" aria-hidden="true">
+<video autoplay loop muted id="bgVideo" playsinline 
+poster="file:///C:/Users/ISHAN/Downloads/Mountain%20Sky%20Fog%20Hills%20Aerial%20Forest%20Gloomy%20-%204K%20Stock%20Videos%20%20Download%20FREE%20%5BNo%20Copyrights%20Video%5D%20-%20WowStockFREE%20(1080p,%20h264).mp4">
+
+  <source src="file:///C:/Users/ISHAN/Downloads/Mountain%20Sky%20Fog%20Hills%20Aerial%20Forest%20Gloomy%20-%204K%20Stock%20Videos%20%20Download%20FREE%20%5BNo%20Copyrights%20Video%5D%20-%20WowStockFREE%20(1080p,%20h264).mp4" type="video/mp4">
+
+</video>
+
+
+  </div>
+
+  <div class="overlay" aria-hidden="true"></div>
+  <div class="letterbox-top" aria-hidden="true"></div>
+  <div class="letterbox-bottom" aria-hidden="true"></div>
+
+  <main class="hero" role="main">
+    <h1 class="title">HELLO WORLD</h1>
+    <p class="subtitle">A cinematic background with mountains & greenery — slow motion, cinematic bars, and subtle zoom.</p>
+  </main>
+
+  <div class="controls" role="region" aria-label="Video controls">
+    <button class="btn" id="playPause">Pause</button>
+    <button class="btn" id="muteToggle">Unmute</button>
+  </div>
+  <div class="hint"> <code></code></div>
+
+  <script>
+    
+    (function(){
+      const video = document.getElementById('bgVideo');
+      const playBtn = document.getElementById('playPause');
+      const muteBtn = document.getElementById('muteToggle');
+
+      
+      function updateButtons(){
+        playBtn.textContent = video.paused ? 'Play' : 'Pause';
+        muteBtn.textContent = video.muted ? 'Unmute' : 'Mute';
+      }
+      updateButtons();
+
+      playBtn.addEventListener('click', ()=>{
+        if(video.paused) video.play(); else video.pause();
+        updateButtons();
+      });
+
+      muteBtn.addEventListener('click', ()=>{
+        video.muted = !video.muted;
+        updateButtons();
+      });
+
+      
+      video.addEventListener('play', updateButtons);
+      video.addEventListener('pause', updateButtons);
+
+      
+    })();
+  </script>
+</body>
+</html>
