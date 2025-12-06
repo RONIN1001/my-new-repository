@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Catch the Ball Game</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #f2f2f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial;
+  }
+
+  #game {
+    width: 400px;
+    height: 500px;
+    background: white;
+    border: 2px solid #333;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #player {
+    width: 70px;
+    height: 20px;
+    background: dodgerblue;
+    position: absolute;
+    bottom: 10px;
+    left: 160px;
+    border-radius: 5px;
+    transition: left 0.05s linear; /* Slight smoothness */
+  }
+
+  #ball {
+    width: 25px;
+    height: 25px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 180px;
+  }
+
+  #score {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    font-size: 18px;
+  }
+</style>
+</head>
+
+<body>
+<div id="game">
+  <div id="score">Score: 0</div>
+  <div id="player"></div>
+  <div id="ball"></div>
+</div>
+
+<script>
+  const player = document.getElementById("player");
+  const ball = document.getElementById("ball");
+  const scoreDisplay = document.getElementById("score");
+
+  let score = 0;
+  let playerX = 160;
+  let ballX = Math.random() * 375;
+  let ballY = 0;
+
+  let moveLeft = false;
+  let moveRight = false;
+
+  // Detect Key Hold
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") moveLeft = true;
+    if (e.key === "ArrowRight") moveRight = true;
+  });
+  document.addEventListener("keyup", (e) => {
+    if (e.key === "ArrowLeft") moveLeft = false;
+    if (e.key === "ArrowRight") moveRight = false;
+  });
+
+  function updatePlayer() {
+    if (moveLeft && playerX > 0) playerX -= 4;   // Smooth continuous speed
+    if (moveRight && playerX < 330) playerX += 4;
+
+    player.style.left = playerX + "px";
+  }
+
+  function gameLoop() {
+    updatePlayer();
+
+    ballY += 4;
+    ball.style.top = ballY + "px";
+    ball.style.left = ballX + "px";
+
+    // Catching logic
+    if (ballY > 455 && ballX > playerX - 10 && ballX < playerX + 70) {
+      score++;
+      scoreDisplay.innerText = "Score: " + score;
+
+      ballY = 0;
+      ballX = Math.random() * 375;
+    }
+
+    // Game over
+    if (ballY > 500) {
+      alert("Game Over! Your score: " + score);
+      score = 0;
+      scoreDisplay.innerText = "Score: 0";
+      ballY = 0;
+      ballX = Math.random() * 375;
+    }
+
+    requestAnimationFrame(gameLoop);
+  }
+
+  gameLoop();
+</script>
+</body>
+</html>
